@@ -41,12 +41,14 @@ function save() { persist(storageKey, { done: [...completed], last: lastTopic })
 
 function updateProgress() {
   const bar = document.querySelector("#progress-bar");
-  bar.max = topics.length;
-  bar.value = completed.size;
-  document.querySelector("#progress-label").textContent = `${completed.size} / ${topics.length} learned`;
-  document.querySelector("#storage-note").textContent = storageOK
-    ? "Lesson and case progress are saved in this browser."
-    : "Browser storage is unavailable. Progress lasts for this tab only.";
+  const game = route.page === "game" ? Campaign.progress() : null;
+  bar.max = game ? game.max : topics.length;
+  bar.value = game ? game.count : completed.size;
+  bar.setAttribute("aria-label", game ? "Island beacons lit" : "Lessons completed");
+  document.querySelector("#progress-label").textContent = `${bar.value} / ${bar.max} ${game ? "beacons lit" : "learned"}`;
+  document.querySelector("#storage-note").textContent = game
+    ? game.stored ? "Voyage checkpoints stay in this browser." : "Tab-only voyage. Export from the satchel to keep it."
+    : storageOK ? "Lesson and case progress are saved in this browser." : "Browser storage is unavailable. Progress lasts for this tab only.";
 }
 
 function esc(value) {
@@ -148,7 +150,7 @@ function showLesson(t) {
       ${t.id === "aws-placement" ? `<details><summary>Optional: try a read-only plan in your AWS development account</summary><p class="fine">Use only an account and subnet you are authorized to inspect. In the <code>aws-readonly</code> folder beside this guide, use your team's approved credentials and run <code>terraform init</code>, then <code>terraform plan</code>. Enter the expected development account ID, region and existing subnet ID in your terminal. Unlike the lab, this downloads the provider and reads AWS. There are no managed resources and no apply is needed. <a class="text-link" href="aws-readonly/main.tf" download="main.tf">View the complete project file</a>.</p></details>` : ""}
       <h3 class="trace-title">Follow the example</h3><div id="trace">${traceHTML(t)}</div>
     </section><section class="panel quiz" id="quiz-body">${quizHTML(t)}</section>
-    <div class="lesson-links">${external(t.doc, "Official reference")}${lab ? `<a class="text-link" href="${labURL(lab.id)}">Try lab: ${esc(lab.title)} ${arrow}</a>` : ""}</div>
+    <div class="lesson-links">${external(t.doc, "Official reference")}<a class="text-link" href="#game">Return to voyage ${arrow}</a>${lab ? `<a class="text-link" href="${labURL(lab.id)}">Try lab: ${esc(lab.title)} ${arrow}</a>` : ""}</div>
     <nav class="pager" aria-label="Lesson navigation">${prev ? `<a class="btn plain" href="${lessonURL(prev.id)}">${back} Previous</a>` : `<a class="btn plain" href="#map">${back} Map</a>`}${next ? `<a class="btn primary" href="${lessonURL(next.id)}">Next: ${esc(next.title)} ${arrow}</a>` : `<a class="btn primary" href="#map">Return to topic map ${arrow}</a>`}</nav>
     </article></div>`;
 }
@@ -183,7 +185,11 @@ function render(focus = false) {
   const hash = location.hash.slice(1);
   const [page, id] = hash.split("=");
   traceStep = 0;
-  if (page === "lesson" && byId.has(id)) {
+  const voyage = !hash || ["game", "chapter", "quest", "gate", "journal"].includes(page);
+  main.classList.toggle("voyage-page", voyage);
+  if (voyage) {
+    route = { page: "game" }; Campaign.view(page || "game", id);
+  } else if (page === "lesson" && byId.has(id)) {
     route = { page, id }; lastTopic = id; save(); showLesson(byId.get(id));
   } else if (page === "lab" && byLab.has(id)) {
     route = { page, id }; showLab(byLab.get(id));
@@ -196,11 +202,12 @@ function render(focus = false) {
   } else {
     route = { page: "map" }; showMap();
   }
-  for (const [selector, pages] of [["#nav-map", ["map", "lesson"]], ["#nav-cases", ["case", "cases"]], ["#nav-labs", ["lab", "labs"]]]) {
+  for (const [selector, pages] of [["#nav-game", ["game"]], ["#nav-map", ["map", "lesson"]], ["#nav-cases", ["case", "cases"]], ["#nav-labs", ["lab", "labs"]]]) {
     const link = document.querySelector(selector);
     if (pages.includes(route.page)) link.setAttribute("aria-current", "location"); else link.removeAttribute("aria-current");
   }
   document.title = `${main.querySelector("h1").textContent} | Terraform Atlas`;
+  updateProgress();
   if (focus) { main.focus({ preventScroll: true }); window.scrollTo(0, 0); }
 }
 
@@ -254,5 +261,5 @@ main.addEventListener("submit", e => {
 });
 document.querySelector(".skip").addEventListener("click", e => { e.preventDefault(); main.focus(); });
 window.addEventListener("hashchange", () => render(true));
-updateProgress();
+Campaign.attach(main);
 render();

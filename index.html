@@ -4,19 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#183c38">
-  <title>Terraform Atlas | Interactive field guide</title>
+  <title>The Drift Isles | Terraform Atlas</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23183c38'/%3E%3Cpath d='m4 22 8-14 3 6 3-4 10 12z' fill='none' stroke='%23f9bc73' stroke-width='2'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="voyage.css">
   <script defer src="course.js"></script>
   <script defer src="labs.js"></script>
   <script defer src="cases.js"></script>
+  <script defer src="expedition.js"></script>
+  <script defer src="voyage.js"></script>
+  <script defer src="campaign.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="mast-inner">
-      <a class="brand" href="#map" aria-label="Terraform Atlas home">
+      <a class="brand" href="#game" aria-label="Terraform Atlas home">
         <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
           <rect x="1" y="1" width="42" height="42" rx="11" fill="#183c38"/>
           <g fill="none" stroke="#f8c384" stroke-width="2.1" stroke-linejoin="round">
@@ -26,6 +30,7 @@
         <span>Terraform <b>Atlas</b></span>
       </a>
       <nav aria-label="Main navigation">
+        <a href="#game" id="nav-game">Voyage</a>
         <a href="#map" id="nav-map">Topic map</a>
         <a href="#cases" id="nav-cases">AWS cases</a>
         <a href="#labs" id="nav-labs">Practice labs</a>
@@ -37,7 +42,7 @@
     </div>
   </header>
   <main id="main" class="page" tabindex="-1">
-    <noscript>Enable JavaScript to use the topic map and simulations. No internet connection is needed.</noscript>
+    <noscript>Enable JavaScript to play the Drift Isles or use the topic map. No internet connection is needed.</noscript>
   </main>
   <footer class="footer"><span>Terraform Atlas <b>/</b> Independent learning guide</span><span id="storage-note">Progress is saved in this browser.</span></footer>
 </body>
