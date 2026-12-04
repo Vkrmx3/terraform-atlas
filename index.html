@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183c38">
+  <title>Terraform Atlas | Interactive field guide</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23183c38'/%3E%3Cpath d='m4 22 8-14 3 6 3-4 10 12z' fill='none' stroke='%23f9bc73' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="course.js"></script>
+  <script defer src="labs.js"></script>
+  <script defer src="cases.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="#map" aria-label="Terraform Atlas home">
+        <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true">
+          <rect x="1" y="1" width="42" height="42" rx="11" fill="#183c38"/>
+          <g fill="none" stroke="#f8c384" stroke-width="2.1" stroke-linejoin="round">
+            <path d="m6 30 12-21 5 10 4-6 11 17Z"/><path d="m13 30 7-12 6 12m-9-7 4 2"/>
+          </g>
+        </svg>
+        <span>Terraform <b>Atlas</b></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#map" id="nav-map">Topic map</a>
+        <a href="#cases" id="nav-cases">AWS cases</a>
+        <a href="#labs" id="nav-labs">Practice labs</a>
+      </nav>
+      <div class="mast-progress">
+        <span id="progress-label">Your progress</span>
+        <progress id="progress-bar" value="0" max="1" aria-label="Lessons completed"></progress>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="page" tabindex="-1">
+    <noscript>Enable JavaScript to use the topic map and simulations. No internet connection is needed.</noscript>
+  </main>
+  <footer class="footer"><span>Terraform Atlas <b>/</b> Independent learning guide</span><span id="storage-note">Progress is saved in this browser.</span></footer>
+</body>
+</html>
