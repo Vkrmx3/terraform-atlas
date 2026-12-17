@@ -1,6 +1,6 @@
 # Terraform Atlas: The Drift Isles
 
-Open `index.html` in a browser and choose **Voyage**. No server, installation, AWS credentials, or network connection is required to play.
+Download the repository from **Code → Download ZIP** and extract it, or clone it with Git. Open `index.html` in a browser and choose **Voyage**. No server, installation, AWS credentials, or network connection is required to play.
 
 Choose a crew role, then light the twin lanterns in Lantern Harbor. A reviewed apply changes the simulated dock; a second plan proves it is stable. The game never executes shell commands or changes real infrastructure.
 
@@ -15,7 +15,7 @@ Choose a crew role, then light the twin lanterns in Lantern Harbor. A reviewed a
 
 ## Git and development
 
-`archive/pre-rpg` preserves the classic guide. The campaign lives on `feature/rpg-campaign`. From the project directory, refresh the browser after switching branches.
+The default branch, [`feature/rpg-campaign`](https://github.com/Vkrmx3/terraform-atlas/tree/feature/rpg-campaign), contains the playable campaign. `main` and [`archive/pre-rpg`](https://github.com/Vkrmx3/terraform-atlas/tree/archive/pre-rpg) retain the classic guide. Refresh the browser after switching branches.
 
 Run the campaign progression tests with Node.js:
 

@@ -12,3 +12,7 @@ crash.*.log
 .env
 .env.*
 !.env.example
+.aws/
+.terraformrc
+terraform.rc
+credentials.tfrc.json
